@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreshMart - Your Daily Supermarket</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">🛒 FreshMart</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#sales">Sales</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle">🌙</button>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Fresh Deals Every Day!</h1>
+        <p>
+          Discover amazing discounts on your favorite products. Quality
+          groceries at unbeatable prices.
+        </p>
+        <button class="cta-button">Shop Now</button>
+      </div>
+      <div class="hero-image"></div>
+    </section>
+
+    <section class="sales-section" id="sales">
+      <h2 class="section-title">🔥 Hot Deals This Week</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <span class="product-icon">🍎</span>
+          <h3 class="product-name">Fresh Apples</h3>
+          <div class="product-price">
+            <span class="old-price">350</span>
+            <span class="new-price">230</span>
+            <span class="discount-badge">40% OFF</span>
+          </div>
+          <p style="color: var(--text-secondary); margin: 1rem 0">
+            Crispy and sweet organic apples
+          </p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <span class="product-icon">🥛</span>
+          <h3 class="product-name">Milk 1L</h3>
+          <div class="product-price">
+            <span class="old-price">30</span>
+            <span class="new-price">11</span>
+            <span class="discount-badge">35% OFF</span>
+          </div>
+          <p style="color: var(--text-secondary); margin: 1rem 0">
+            Fresh farm milk, daily delivery
+          </p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <span class="product-icon">🍞</span>
+          <h3 class="product-name">Whole Wheat Bread</h3>
+          <div class="product-price">
+            <span class="old-price">40</span>
+            <span class="new-price">13</span>
+            <span class="discount-badge">33% OFF</span>
+          </div>
+          <p style="color: var(--text-secondary); margin: 1rem 0">
+            Freshly baked every morning
+          </p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <span class="product-icon">🥗</span>
+          <h3 class="product-name">Mixed Salad</h3>
+          <div class="product-price">
+            <span class="old-price">300</span>
+            <span class="new-price">230</span>
+            <span class="discount-badge">42% OFF</span>
+          </div>
+          <p style="color: var(--text-secondary); margin: 1rem 0">
+            Fresh greens and vegetables
+          </p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <span class="product-icon">🍫</span>
+          <h3 class="product-name">Dark Chocolate</h3>
+          <div class="product-price">
+            <span class="old-price">200</span>
+            <span class="new-price">110</span>
+            <span class="discount-badge">36% OFF</span>
+          </div>
+          <p style="color: var(--text-secondary); margin: 1rem 0">
+            Premium 70% cocoa chocolate
+          </p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+          <span class="product-icon">🧃</span>
+          <h3 class="product-name">Orange Juice</h3>
+          <div class="product-price">
+            <span class="old-price">300</span>
+            <span class="new-price">210</span>
+            <span class="discount-badge">33% OFF</span>
+          </div>
+          <p style="color: var(--text-secondary); margin: 1rem 0">
+            100% fresh squeezed oranges
+          </p>
+          <button class="add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="feature">
+        <span class="feature-icon">🚚</span>
+        <h3>Free Delivery</h3>
+        <p>On orders over $50</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">⭐</span>
+        <h3>Quality Products</h3>
+        <p>100% satisfaction guaranteed</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">💰</span>
+        <h3>Best Prices</h3>
+        <p>Competitive pricing always</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon">🕐</span>
+        <h3>24/7 Support</h3>
+        <p>We're here to help anytime</p>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <p>
+        &copy; 2025 FreshMart. All rights reserved. | Contact:
+        info@freshmart.com
+      </p>
+    </footer>
+
+    <script>
+      const themeToggle = document.getElementById("themeToggle");
+      const html = document.documentElement;
+
+      let currentTheme = "light";
+
+      themeToggle.addEventListener("click", () => {
+        if (currentTheme === "light") {
+          html.setAttribute("data-theme", "dark");
+          themeToggle.textContent = "☀️";
+          currentTheme = "dark";
+        } else {
+          html.removeAttribute("data-theme");
+          themeToggle.textContent = "🌙";
+          currentTheme = "light";
+        }
+      });
+
+      const addToCartButtons = document.querySelectorAll(".add-to-cart");
+      addToCartButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const originalText = this.textContent;
+          this.textContent = "✓ Added!";
+          this.style.background = "linear-gradient(135deg, #4ecdc4, #44a08d)";
+
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.style.background =
+              "linear-gradient(135deg, var(--accent), #4ecdc4)";
+          }, 2000);
+        });
+      });
+
+      const ctaButton = document.querySelector(".cta-button");
+      ctaButton.addEventListener("click", () => {
+        document.getElementById("sales").scrollIntoView({ behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
